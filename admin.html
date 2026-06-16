@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-PERFORMANCE | Tuning Garage Admin Panel</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Shared Custom CSS (using version cache-buster) -->
+    <link rel="stylesheet" href="style.css?v=3">
+    <!-- Dedicated Admin CSS -->
+    <style>
+        body.admin-body {
+            overflow: auto;
+            height: auto;
+            min-height: 100vh;
+            padding: 20px;
+            background-color: #0c0c0e;
+        }
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(12, 12, 16, 0.9);
+            border: 1px solid var(--hud-border);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            padding: 24px;
+            display: none; /* Revealed after login */
+            position: relative;
+        }
+        .admin-header {
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-header h1 {
+            font-family: var(--font-hud);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: var(--glow-cyan);
+            color: #fff;
+            margin: 0;
+        }
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--neon-red);
+            color: var(--neon-red);
+            font-family: var(--font-hud);
+            font-size: 10px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .logout-btn:hover {
+            background: var(--neon-red);
+            color: #fff;
+            box-shadow: var(--glow-red);
+        }
+        /* Lock screen overlay */
+        .admin-lock-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #09090b;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .lock-card {
+            background: #121216;
+            border: 1px solid var(--hud-border-red);
+            border-radius: 8px;
+            padding: 35px;
+            width: 380px;
+            text-align: center;
+            box-shadow: var(--glow-red);
+        }
+        .lock-card h2 {
+            font-family: var(--font-hud);
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .lock-card p {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .passcode-input {
+            width: 100%;
+            background: #000;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 12px;
+            font-family: var(--font-hud);
+            letter-spacing: 3px;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            outline: none;
+        }
+        .passcode-input:focus {
+            border-color: var(--neon-red);
+            box-shadow: var(--glow-red);
+        }
+        .unlock-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+            color: #fff;
+            font-family: var(--font-hud);
+            font-weight: 700;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        .unlock-btn:hover {
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+            transform: translateY(-1px);
+        }
+        .error-msg {
+            color: var(--neon-red);
+            font-family: var(--font-hud);
+            font-size: 10px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Tabs Nav */
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #888;
+            font-family: var(--font-hud);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            border-color: var(--neon-cyan);
+            color: #fff;
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form styling */
+        .admin-form-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .admin-form-box h3 {
+            font-family: var(--font-hud);
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .admin-field.span-2 {
+            grid-column: span 2;
+        }
+        .admin-field label {
+            font-family: var(--font-hud);
+            font-size: 9px;
+            color: #888;
+        }
+        .admin-field input, .admin-field select, .admin-field textarea {
+            background: #050508;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px 12px;
+            font-family: var(--font-gaming);
+            font-size: 12px;
+            border-radius: 4px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .admin-field input:focus, .admin-field select:focus, .admin-field textarea:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+        }
+        .submit-btn {
+            background: var(--neon-cyan);
+            color: var(--hud-bg-solid);
+            border: none;
+            font-family: var(--font-hud);
+            font-weight: bold;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-1px);
+        }
+
+        /* Items List View */
+        .items-list-box h3 {
+            font-family: var(--font-hud);
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 8px;
+        }
+        .items-table-wrapper {
+            overflow-x: auto;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .items-table th {
+            font-family: var(--font-hud);
+            font-size: 9px;
+            color: #666;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .items-table td {
+            padding: 12px;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            vertical-align: middle;
+        }
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .action-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: #aaa;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10px;
+            transition: all 0.3s;
+        }
+        .action-btn.delete:hover {
+            border-color: var(--neon-red);
+            color: var(--neon-red);
+            background: rgba(255,0,85,0.05);
+        }
+        .action-btn.edit:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: rgba(0,240,255,0.05);
+        }
+        .feature-item-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .feature-item-row input {
+            flex: 1;
+        }
+        #firebase-warning-banner {
+            background: rgba(255, 0, 85, 0.1);
+            border: 1px solid var(--hud-border-red);
+            border-radius: 4px;
+            padding: 15px;
+            color: #fff;
+            font-family: var(--font-hud);
+            font-size: 11px;
+            margin-bottom: 25px;
+            display: none;
+            line-height: 1.6;
+        }
+        #firebase-warning-banner strong {
+            color: var(--neon-red);
+        }
+    </style>
+</head>
+<body class="game-theme admin-body">
+
+    <!-- Passcode screen overlay -->
+    <div class="admin-lock-overlay" id="lock-screen">
+        <div class="lock-card">
+            <div class="m-sport-badge header-logo" style="margin-bottom: 15px;">
+                <span class="stripe stripe-light"></span>
+                <span class="stripe stripe-dark"></span>
+                <span class="stripe stripe-red"></span>
+                <span class="m-text" style="font-size: 18px;">TUNING GARAGE</span>
+            </div>
+            <h2>ACCESS CODE REQUIRED</h2>
+            <p>ENTER PASSPORT COMMS KEY TO TUNE STACKS</p>
+            <input type="password" class="passcode-input" id="passcode-field" placeholder="••••••••">
+            <button class="unlock-btn" id="unlock-btn">ENGAGE SYSTEMS</button>
+            <div class="error-msg" id="login-error-msg">ACCESS DENIED: INVALID KEY IDENTIFIER</div>
+        </div>
+    </div>
+
+    <!-- Carbon bg -->
+    <div class="carbon-bg"></div>
+    <div class="neon-grid"></div>
+
+    <!-- Admin dashboard container -->
+    <div class="admin-container" id="admin-dashboard">
+        
+        <!-- Warn banner if Firebase parameters are not replaced -->
+        <div id="firebase-warning-banner">
+            <i class="fa-solid fa-triangle-exclamation"></i> <strong>FIREBASE OFFLINE MODE:</strong> You are currently viewing the local fallback state. Please configure your Firebase configuration credentials inside <code>firebase-db.js</code> to link Firestore and edit items in real time.
+        </div>
+
+        <header class="admin-header">
+            <div class="player-card">
+                <div class="player-avatar-small">
+                    <img src="assets/passport_photo.png" alt="Profile small">
+                </div>
+                <div class="player-info">
+                    <div class="player-tag">
+                        <span class="p-name">GARAGE TUNING BOARD</span>
+                        <span class="p-lvl">ROOT</span>
+                    </div>
+                </div>
+            </div>
+            <h1>M-PERFORMANCE CONTROL</h1>
+            <button class="logout-btn" id="logout-btn"><i class="fa-solid fa-power-off"></i> DISCONNECT</button>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="skills-tab"><i class="fa-solid fa-bolt"></i> SKILLS TELEMETRY</button>
+            <button class="tab-btn" data-tab="projects-tab"><i class="fa-solid fa-car"></i> GARAGE PROJECTS</button>
+            <button class="tab-btn" data-tab="certs-tab"><i class="fa-solid fa-wrench"></i> TUNING MODS (CERTS)</button>
+            <button class="tab-btn" data-tab="checkpoints-tab"><i class="fa-solid fa-road"></i> ROAD CHECKPOINTS (EDU)</button>
+        </div>
+
+        <!-- ==========================================================================
+           TAB: SKILLS
+           ========================================================================== -->
+        <div class="tab-content active" id="skills-tab">
+            <div class="admin-form-box">
+                <h3><i class="fa-solid fa-plus"></i> ADD / TUNE NEW SKILL</h3>
+                <form id="skill-form">
+                    <input type="hidden" id="skill-id">
+                    <div class="form-grid">
+                        <div class="admin-field">
+                            <label>SKILL NAME:</label>
+                            <input type="text" id="skill-name" placeholder="e.g. React.js, Python, TensorFlow..." required>
+                        </div>
+                        <div class="admin-field">
+                            <label>TELEMETRY VALUE (0-100%):</label>
+                            <input type="number" id="skill-value" min="0" max="100" placeholder="e.g. 85" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>DIAL CATEGORY:</label>
+                            <select id="skill-category" required>
+                                <option value="frontend">Frontend (Cyan dial)</option>
+                                <option value="backend">Backend & DB (Blue dial)</option>
+                                <option value="ai">AI & Machine Learning (Purple dial)</option>
+                                <option value="design">Design & Tools (Red dial)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fa-solid fa-save"></i> WRITE TELEMETRY BLOCK</button>
+                    <button type="button" class="action-btn" id="cancel-skill-edit" style="display:none; margin-left:10px;">Cancel Edit</button>
+                </form>
+            </div>
+
+            <div class="items-list-box">
+                <h3>CURRENT TELEMETRY STACK</h3>
+                <div class="items-table-wrapper">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>VALUE</th>
+                                <th>CATEGORY</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="skills-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+           TAB: PROJECTS
+           ========================================================================== -->
+        <div class="tab-content" id="projects-tab">
+            <div class="admin-form-box">
+                <h3><i class="fa-solid fa-plus"></i> ROLL OUT NEW GARAGE PROJECT</h3>
+                <form id="project-form">
+                    <input type="hidden" id="project-id">
+                    <div class="form-grid">
+                        <div class="admin-field">
+                            <label>PROJECT IDENTIFIER SLUG (NO SPACES, UNIQUE ID):</label>
+                            <input type="text" id="proj-slug" placeholder="e.g. custom-chatbot-ai" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>PROJECT NAME:</label>
+                            <input type="text" id="proj-name-field" placeholder="e.g. Custom Chatbot AI" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>SPEC BADGE TEXT:</label>
+                            <input type="text" id="proj-badge-field" placeholder="e.g. FLAGSHIP AI PROJECT" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>CLASS LEVEL Badge:</label>
+                            <input type="text" id="proj-class-field" placeholder="e.g. CLASS S" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>ENGINE STACK (COMMA SEPARATED):</label>
+                            <input type="text" id="proj-stack-field" placeholder="e.g. Node.js, Express, Firebase" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>DRIVE MECHANICS (OVERVIEW):</label>
+                            <input type="text" id="proj-mech-field" placeholder="e.g. Intelligent Conversational Agent" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>SHOWROOM CAR CHASSIS:</label>
+                            <select id="proj-car-field" required>
+                                <option value="e60_m5">E60 M5 (Class S Carbon)</option>
+                                <option value="f82_m4">F82 M4 (Class A Track)</option>
+                                <option value="m3_e92">E92 M3 (Class B Drift)</option>
+                                <option value="850_csi">850 CSi (Class Classic V12)</option>
+                                <option value="f10_m5">F10 M5 (Class A Saloon)</option>
+                                <option value="car_m4_gt3">M4 GT3 (Class Race Performance)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="admin-field span-2" style="margin-bottom: 20px;">
+                        <label>PERFORMANCE SPECIFICATIONS (BULLETS):</label>
+                        <div id="project-features-container">
+                            <div class="feature-item-row">
+                                <input type="text" class="proj-feature-input" placeholder="e.g. Visualizes data flow dynamically" required>
+                                <button type="button" class="action-btn delete remove-feature-btn" onclick="this.parentElement.remove();"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <button type="button" class="action-btn" id="add-feature-btn" style="margin-top:8px;"><i class="fa-solid fa-plus"></i> Add Bullet Point</button>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fa-solid fa-save"></i> PARK IN SHOWROOM</button>
+                    <button type="button" class="action-btn" id="cancel-project-edit" style="display:none; margin-left:10px;">Cancel Edit</button>
+                </form>
+            </div>
+
+            <div class="items-list-box">
+                <h3>CURRENT SHOWROOM SHOWCASE</h3>
+                <div class="items-table-wrapper">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>SLUG</th>
+                                <th>PROJECT NAME</th>
+                                <th>CAR TYPE</th>
+                                <th>ENGINE STACK</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+           TAB: CERTIFICATIONS & INTERNSHIPS
+           ========================================================================== -->
+        <div class="tab-content" id="certs-tab">
+            <div class="admin-form-box">
+                <h3><i class="fa-solid fa-plus"></i> MOUNT NEW MOD (CERTIFICATE/INTERNSHIP)</h3>
+                <form id="cert-form">
+                    <input type="hidden" id="cert-id">
+                    <div class="form-grid">
+                        <div class="admin-field">
+                            <label>MODIFICATION TITLE:</label>
+                            <input type="text" id="cert-title" placeholder="e.g. Python AI Integration, MathWorks ML..." required>
+                        </div>
+                        <div class="admin-field">
+                            <label>ORGANIZATION / ISSUER:</label>
+                            <input type="text" id="cert-org" placeholder="e.g. MECHPRO Technologies, Red Team Academy..." required>
+                        </div>
+                        <div class="admin-field">
+                            <label>MOD TYPE:</label>
+                            <select id="cert-type" required>
+                                <option value="internship">Internship Upgrade</option>
+                                <option value="certification">Bolt-On Certification</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label>DURATION / PROVIDER NAME:</label>
+                            <input type="text" id="cert-duration" placeholder="e.g. 45 DAYS, MathWorks Services..." required>
+                        </div>
+                    </div>
+                    <div class="admin-field" style="margin-bottom: 20px;">
+                        <label>FOCUS DESCRIPTION (FOR INTERNSHIPS ONLY):</label>
+                        <textarea id="cert-desc" rows="3" placeholder="e.g. Configured AI pipeline and trained local vision models..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fa-solid fa-save"></i> WRITE MOD SPECS</button>
+                    <button type="button" class="action-btn" id="cancel-cert-edit" style="display:none; margin-left:10px;">Cancel Edit</button>
+                </form>
+            </div>
+
+            <div class="items-list-box">
+                <h3>TUNING BOARD MODIFICATIONS</h3>
+                <div class="items-table-wrapper">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>TITLE</th>
+                                <th>ORGANIZATION</th>
+                                <th>TYPE</th>
+                                <th>DURATION/PROVIDER</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="certs-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+           TAB: EDUCATION CHECKPOINTS
+           ========================================================================== -->
+        <div class="tab-content" id="checkpoints-tab">
+            <div class="admin-form-box">
+                <h3><i class="fa-solid fa-plus"></i> ADD EDUCATION CHECKPOINT NODE</h3>
+                <form id="checkpoint-form">
+                    <input type="hidden" id="checkpoint-id">
+                    <div class="form-grid">
+                        <div class="admin-field">
+                            <label>RACING TIMEFRAME (YEARS):</label>
+                            <input type="text" id="cp-year" placeholder="e.g. 2024 - 2026" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>GRADE / GPA / CGPA MARK:</label>
+                            <input type="text" id="cp-gpa" placeholder="e.g. CGPA: 8.09, 86% Marks" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>DEGREE / COURSE NAME:</label>
+                            <input type="text" id="cp-degree" placeholder="e.g. Master of Computer Applications (MCA)" required>
+                        </div>
+                        <div class="admin-field">
+                            <label>SCHOOL / UNIVERSITY NAME:</label>
+                            <input type="text" id="cp-school" placeholder="e.g. Bharathiar University, Coimbatore" required>
+                        </div>
+                        <div class="admin-field span-2">
+                            <label>CORE ROAD MAP FOCUS (OPTIONAL):</label>
+                            <input type="text" id="cp-focus" placeholder="e.g. AI, Machine Learning, Computational Physics">
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fa-solid fa-save"></i> REGISTER CHECKPOINT</button>
+                    <button type="button" class="action-btn" id="cancel-cp-edit" style="display:none; margin-left:10px;">Cancel Edit</button>
+                </form>
+            </div>
+
+            <div class="items-list-box">
+                <h3>REGISTERED ROAD CHECKPOINTS</h3>
+                <div class="items-table-wrapper">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>YEAR</th>
+                                <th>DEGREE</th>
+                                <th>SCHOOL</th>
+                                <th>MARKS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="checkpoints-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Admin JS logic -->
+    <script type="module" src="admin.js?v=2"></script>
+</body>
+</html>

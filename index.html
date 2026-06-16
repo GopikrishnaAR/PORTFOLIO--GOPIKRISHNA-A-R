@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOPIKRISHNA A R | AI & Full-Stack Developer Portfolio</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portfolio of GOPIKRISHNA A R, an MCA graduate specializing in AI, Machine Learning, Full-Stack Development, Data Analytics, and UI Design. Explore projects, certifications, and interactive AI Chat.">
+    <meta name="keywords" content="GOPIKRISHNA A R, AI Engineer, Full Stack Developer, Data Analyst, MCA Graduate, Portfolio, BMW style, Video Game UI, Machine Learning, Python, Web Development">
+    <meta name="author" content="GOPIKRISHNA A R">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Press+Start+2P&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body class="game-theme">
+
+    <!-- Game Launch Overlay / Intro Screen -->
+    <div id="start-overlay" class="start-overlay">
+        <div class="scanlines"></div>
+        <div class="glow-bg"></div>
+        <div class="intro-content">
+            <div class="console-box">
+                <span class="console-text">&gt; SYSTEM INITIALIZATION...</span>
+                <span class="console-text">&gt; LOADING RACING HUDS...</span>
+                <span class="console-text">&gt; DRIVER IDENTIFIED: GOPIKRISHNA A R</span>
+            </div>
+            
+            <h1 class="glitch-title" data-text="M-PERFORMANCE">M-PERFORMANCE</h1>
+            <h2 class="sub-title">DEVELOPER PORTFOLIO</h2>
+            
+            <div class="press-start-container">
+                <button id="press-start-btn" class="press-start-btn">
+                    <span class="btn-glow"></span>
+                    <span class="btn-text">PRESS START</span>
+                </button>
+            </div>
+            <p class="control-hint">USE STEERING WHEEL OR SCROLL TO NAVIGATE</p>
+        </div>
+    </div>
+
+    <!-- Background Grid & Carbon Lines -->
+    <div class="carbon-bg"></div>
+    <div class="neon-grid"></div>
+
+    <!-- Canvas for Drift Smoke Particle Effects -->
+    <canvas id="drift-smoke-canvas"></canvas>
+
+    <!-- Main Game HUD Layout -->
+    <div class="hud-container">
+        
+        <!-- TOP HUD: Player Stats Header -->
+        <header class="hud-header">
+            <div class="hud-left">
+                <div class="player-card">
+                    <div class="player-avatar-small">
+                        <img src="assets/passport_photo.png" alt="Gopikrishna Passport Size" id="hud-avatar">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-tag">
+                            <span class="p-name">GOPIKRISHNA A R</span>
+                            <div class="m-sport-badge header-logo">
+                                <span class="stripe stripe-light"></span>
+                                <span class="stripe stripe-dark"></span>
+                                <span class="stripe stripe-red"></span>
+                                <span class="m-text">M</span>
+                            </div>
+                            <span class="p-lvl">LVL 26</span>
+                        </div>
+                        <div class="title-marquee">
+                            <div class="marquee-text">AI & FULL-STACK DEVELOPER | MCA GRADUATE | CREATIVE DESIGNER</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <div class="xp-bar-container">
+                    <div class="xp-label">XP (MCA PROJECT DEVELOPMENT)</div>
+                    <div class="xp-bar-outer">
+                        <div class="xp-bar-inner" style="width: 80.9%;"></div>
+                        <span class="xp-val">80.9% CGPA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-right">
+                <div class="gear-status">
+                    <span class="gear-label">GEAR</span>
+                    <span id="active-gear-indicator" class="gear-val">N</span>
+                </div>
+                <div class="audio-control" id="audio-toggle">
+                    <i class="fa-solid fa-volume-xmark" id="audio-icon"></i>
+                    <span class="audio-text">SOUND OFF</span>
+                </div>
+                <div class="hud-cta">
+                    <a href="assets/CV_Gopikrishna_AR.pdf" download="CV_Gopikrishna_AR.pdf" class="hud-btn download-btn">
+                        <span class="btn-highlight"></span>
+                        <i class="fa-solid fa-file-pdf"></i> PDF CV
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT: Split Sidebar HUD and Dashboard Area -->
+        <div class="hud-body">
+            
+            <!-- SIDE HUD: Game Menu Navigation & GPS Radar -->
+            <aside class="hud-sidebar">
+                <div class="sidebar-block map-section">
+                    <h3 class="block-title">
+                        <i class="fa-solid fa-location-crosshairs"></i> GPS NAV RADAR
+                        <span class="m-sport-badge inline-badge">
+                            <span class="stripe stripe-light"></span>
+                            <span class="stripe stripe-dark"></span>
+                            <span class="stripe stripe-red"></span>
+                        </span>
+                    </h3>
+                    <div class="gps-container">
+                        <div class="radar-sweep"></div>
+                        <div class="radar-dot dot-home active" data-section="home" title="Dashboard"></div>
+                        <div class="radar-dot dot-about" data-section="about" title="Driver Bio"></div>
+                        <div class="radar-dot dot-skills" data-section="skills" title="Performance Dials"></div>
+                        <div class="radar-dot dot-education" data-section="education" title="Checkpoints"></div>
+                        <div class="radar-dot dot-projects" data-section="projects" title="Garage Showroom"></div>
+                        <div class="radar-dot dot-tuning" data-section="tuning" title="Tuning Shop"></div>
+                        <div class="radar-dot dot-contact" data-section="contact" title="Match Lobby"></div>
+                    </div>
+                    <div class="gps-coordinates">
+                        <span>LAT: 10.7787° N</span>
+                        <span>LON: 76.6531° E</span>
+                        <div class="loc-text">Palakkad, Kerala, India</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-block menu-section">
+                    <h3 class="block-title"><i class="fa-solid fa-bars"></i> MISSION SELECT</h3>
+                    <nav class="game-nav" id="game-nav">
+                        <ul>
+                            <li class="nav-item active" data-section="home" data-gear="1">
+                                <span class="nav-gear">1ST</span>
+                                <span class="nav-text"><i class="fa-solid fa-gauge"></i> DASHBOARD</span>
+                            </li>
+                            <li class="nav-item" data-section="about" data-gear="2">
+                                <span class="nav-gear">2ND</span>
+                                <span class="nav-text"><i class="fa-solid fa-id-card"></i> DRIVER BIO</span>
+                            </li>
+                            <li class="nav-item" data-section="skills" data-gear="3">
+                                <span class="nav-gear">3RD</span>
+                                <span class="nav-text"><i class="fa-solid fa-bolt"></i> TECH DIALS</span>
+                            </li>
+                            <li class="nav-item" data-section="education" data-gear="4">
+                                <span class="nav-gear">4TH</span>
+                                <span class="nav-text"><i class="fa-solid fa-road"></i> CHECKPOINTS</span>
+                            </li>
+                            <li class="nav-item" data-section="projects" data-gear="5">
+                                <span class="nav-gear">5TH</span>
+                                <span class="nav-text"><i class="fa-solid fa-car"></i> GARAGE</span>
+                            </li>
+                            <li class="nav-item" data-section="tuning" data-gear="6">
+                                <span class="nav-gear">6TH</span>
+                                <span class="nav-text"><i class="fa-solid fa-wrench"></i> TUNING SHOP</span>
+                            </li>
+                            <li class="nav-item" data-section="contact" data-gear="R">
+                                <span class="nav-gear">REV</span>
+                                <span class="nav-text"><i class="fa-solid fa-envelope"></i> MATCH LOBBY</span>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- MAIN VIEWPORT: Scrollable content cards -->
+            <main class="hud-main scroll-container" id="scroll-container">
+
+                <!-- SECTION 1: HERO / DASHBOARD -->
+                <section id="home" class="scroll-section hud-card active">
+                    <div class="card-glow"></div>
+                    <div class="card-header-bar">
+                        <span class="bar-title">MISSION 01: DASHBOARD</span>
+                        <div class="bar-controls"><span class="ctrl-dot"></span><span class="ctrl-dot"></span></div>
+                    </div>
+                    <div class="card-content flex-row">
+                        <div class="hero-left">
+                            <h3 class="glow-accent">DRIVER PROFILE</h3>
+                            <h2 class="hero-title">GOPIKRISHNA A R</h2>
+                            <p class="hero-subtext">AI ENGINEER • FULL STACK DEVELOPER • DATA ANALYST • CREATIVE DESIGNER</p>
+                            
+                            <blockquote class="hero-headline">
+                                <i class="fa-solid fa-quote-left"></i> Building intelligent web applications by combining AI, Machine Learning, Data Analytics, and Creative Design.
+                            </blockquote>
+
+                            <div class="hero-intro">
+                                An MCA graduate passionate about developing predictive systems, AI-powered applications, and user-centric digital experiences. Bringing a unique design-thinking approach using backgrounds in visual arts and UI design.
+                            </div>
+
+                            <div class="hero-ctas">
+                                <button class="btn-primary scroll-to-btn" data-target="projects">
+                                    <span class="btn-color-block blue"></span>VIEW GARAGE <i class="fa-solid fa-car-side"></i>
+                                </button>
+                                <button class="btn-secondary scroll-to-btn" data-target="contact">
+                                    <span class="btn-color-block red"></span>CONTACT ME <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-right">
+                            <div class="avatar-frame">
+                                <div class="avatar-glow"></div>
+                                <img src="assets/avatar_standing.png" alt="Gopikrishna Standing" class="character-pose" id="char-standing">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: ABOUT DRIVER -->
+                <section id="about" class="scroll-section hud-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header-bar">
+                        <span class="bar-title">MISSION 02: DRIVER STATS & STORY</span>
+                        <div class="bar-controls"><span class="ctrl-dot"></span><span class="ctrl-dot"></span></div>
+                    </div>
+                    <div class="card-content flex-row">
+                        <div class="about-left">
+                            <div class="stats-box">
+                                <h3 class="glow-accent"><i class="fa-solid fa-chart-bar"></i> CAPABILITIES MATRIX</h3>
+                                <div class="stat-row">
+                                    <span class="stat-name">AI & MACHINE LEARNING</span>
+                                    <div class="stat-bar-outer"><div class="stat-bar-inner purple" style="width: 90%;"></div></div>
+                                    <span class="stat-val">90%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">BACKEND ENGINEERING</span>
+                                    <div class="stat-bar-outer"><div class="stat-bar-inner blue" style="width: 85%;"></div></div>
+                                    <span class="stat-val">85%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">FRONTEND & INTERACTIVE</span>
+                                    <div class="stat-bar-outer"><div class="stat-bar-inner cyan" style="width: 80%;"></div></div>
+                                    <span class="stat-val">80%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">DATA ANALYTICS</span>
+                                    <div class="stat-bar-outer"><div class="stat-bar-inner yellow" style="width: 80%;"></div></div>
+                                    <span class="stat-val">80%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">CREATIVE GRAPHIC DESIGN</span>
+                                    <div class="stat-bar-outer"><div class="stat-bar-inner red" style="width: 90%;"></div></div>
+                                    <span class="stat-val">90%</span>
+                                </div>
+                            </div>
+                            <div class="avatar-frame small">
+                                <img src="assets/avatar_arms_crossed.png" alt="Gopikrishna Arms Crossed" class="character-pose" id="char-crossed">
+                            </div>
+                        </div>
+                        <div class="about-right">
+                            <h3 class="glow-accent"><i class="fa-solid fa-book-open"></i> STAGE STORY</h3>
+                            <div class="story-content text-block">
+                                <p><strong>The Genesis:</strong> Started as a Computer Science student with a passionate curiosity for technology, coding, and the visual arts.</p>
+                                <p><strong>Skill Development:</strong> Systematically cultivated expertise across the full software stack. Combined core development skills with advanced systems in Machine Learning and Data Analytics to build data-driven predictive software.</p>
+                                <p><strong>Researching & Auditing:</strong> Expanded project expertise into sophisticated fields including Computer Vision (Object Detection), NLP Sentiment Analysis, Intelligent Conversational Assistants, Predictive Risk Auditing, and Repository Intelligence.</p>
+                                <p><strong>The Creative Edge:</strong> Unlike standard developers, a rich background in graphic design and human portrait sketches offers a powerful design-thinking lens, facilitating visually beautiful, user-centered digital interfaces.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: TECH DIALS (SKILLS GAUGE) -->
+                <section id="skills" class="scroll-section hud-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header-bar">
+                        <span class="bar-title">MISSION 03: TELEMETRY TECH DIALS</span>
+                        <div class="bar-controls"><span class="ctrl-dot"></span><span class="ctrl-dot"></span></div>
+                    </div>
+                    <div class="card-content flex-row">
+                        <div class="skills-telemetry">
+                            <h3 class="glow-accent"><i class="fa-solid fa-gauge-high"></i> ACTIVE ENGINE TELEMETRY</h3>
+                            <div class="gauges-flex">
+                                
+                                <!-- Speedometer Gauge (Frontend/UI) -->
+                                <div class="gauge-card">
+                                    <div class="gauge-title">FRONTEND GAUGE</div>
+                                    <div class="svg-gauge-container">
+                                        <svg viewBox="0 0 100 100" class="svg-gauge" id="frontend-gauge">
+                                            <circle cx="50" cy="50" r="40" class="gauge-bg-circle"></circle>
+                                            <circle cx="50" cy="50" r="40" class="gauge-fg-circle stroke-cyan" stroke-dasharray="188" stroke-dashoffset="188"></circle>
+                                            <line x1="50" y1="50" x2="50" y2="15" class="gauge-needle" id="frontend-needle"></line>
+                                            <circle cx="50" cy="50" r="4" class="gauge-center"></circle>
+                                        </svg>
+                                        <div class="gauge-readout"><span id="frontend-readout">0</span>%</div>
+                                    </div>
+                                    <div class="gauge-label">KM/H (UX/UI Speed)</div>
+                                </div>
+
+                                <!-- Tachometer Gauge (Backend/Logic) -->
+                                <div class="gauge-card">
+                                    <div class="gauge-title">BACKEND RPM</div>
+                                    <div class="svg-gauge-container">
+                                        <svg viewBox="0 0 100 100" class="svg-gauge" id="backend-gauge">
+                                            <circle cx="50" cy="50" r="40" class="gauge-bg-circle"></circle>
+                                            <circle cx="50" cy="50" r="40" class="gauge-fg-circle stroke-blue" stroke-dasharray="188" stroke-dashoffset="188"></circle>
+                                            <line x1="50" y1="50" x2="50" y2="15" class="gauge-needle" id="backend-needle"></line>
+                                            <circle cx="50" cy="50" r="4" class="gauge-center"></circle>
+                                        </svg>
+                                        <div class="gauge-readout"><span id="backend-readout">0</span>k</div>
+                                    </div>
+                                    <div class="gauge-label">RPM (Logic Cycles)</div>
+                                </div>
+
+                                <!-- Turbo Gauge (AI/ML Power) -->
+                                <div class="gauge-card">
+                                    <div class="gauge-title">TURBO BOOST (AI)</div>
+                                    <div class="svg-gauge-container">
+                                        <svg viewBox="0 0 100 100" class="svg-gauge" id="ai-gauge">
+                                            <circle cx="50" cy="50" r="40" class="gauge-bg-circle"></circle>
+                                            <circle cx="50" cy="50" r="40" class="gauge-fg-circle stroke-purple" stroke-dasharray="188" stroke-dashoffset="188"></circle>
+                                            <line x1="50" y1="50" x2="50" y2="15" class="gauge-needle" id="ai-needle"></line>
+                                            <circle cx="50" cy="50" r="4" class="gauge-center"></circle>
+                                        </svg>
+                                        <div class="gauge-readout"><span id="ai-readout">0.0</span> bar</div>
+                                    </div>
+                                    <div class="gauge-label">PSI (ML Computes)</div>
+                                </div>
+
+                                <!-- Fuel/Design Gauge -->
+                                <div class="gauge-card">
+                                    <div class="gauge-title">FUEL (CREATIVITY)</div>
+                                    <div class="svg-gauge-container">
+                                        <svg viewBox="0 0 100 100" class="svg-gauge" id="design-gauge">
+                                            <circle cx="50" cy="50" r="40" class="gauge-bg-circle"></circle>
+                                            <circle cx="50" cy="50" r="40" class="gauge-fg-circle stroke-red" stroke-dasharray="188" stroke-dashoffset="188"></circle>
+                                            <line x1="50" y1="50" x2="50" y2="15" class="gauge-needle" id="design-needle"></line>
+                                            <circle cx="50" cy="50" r="4" class="gauge-center"></circle>
+                                        </svg>
+                                        <div class="gauge-readout"><span id="design-readout">E</span></div>
+                                    </div>
+                                    <div class="gauge-label">FUEL (Design Stock)</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="tech-library">
+                            <h3 class="glow-accent"><i class="fa-solid fa-list-check"></i> TECH TUNING STOCK</h3>
+                            <div class="skills-grid">
+                                
+                                <div class="skill-category" data-type="frontend">
+                                    <h4>FRONTEND</h4>
+                                    <ul class="skills-list" id="skills-frontend">
+                                        <li data-val="85">HTML5 / CSS3</li>
+                                        <li data-val="80">JavaScript (ES6)</li>
+                                        <li data-val="75">jQuery</li>
+                                        <li data-val="85">Responsive Layouts</li>
+                                        <li data-val="90">UI/UX Graphic Interfaces</li>
+                                    </ul>
+                                </div>
+
+                                <div class="skill-category" data-type="backend">
+                                    <h4>BACKEND & DB</h4>
+                                    <ul class="skills-list" id="skills-backend">
+                                        <li data-val="80">PHP</li>
+                                        <li data-val="85">Python</li>
+                                        <li data-val="75">Java</li>
+                                        <li data-val="80">SQL (Basic)</li>
+                                        <li data-val="70">MongoDB</li>
+                                    </ul>
+                                </div>
+
+                                <div class="skill-category" data-type="ai">
+                                    <h4>AI & MACHINE LEARNING</h4>
+                                    <ul class="skills-list" id="skills-ai">
+                                        <li data-val="90">Machine & Deep Learning</li>
+                                        <li data-val="85">NLP & Sentiment Analysis</li>
+                                        <li data-val="80">OpenCV / Computer Vision</li>
+                                        <li data-val="85">Predictive Modeling</li>
+                                    </ul>
+                                </div>
+
+                                <div class="skill-category" data-type="design">
+                                    <h4>DESIGN & TOOLS</h4>
+                                    <ul class="skills-list" id="skills-design">
+                                        <li data-val="90">Adobe Photoshop</li>
+                                        <li data-val="85">Adobe Illustrator</li>
+                                        <li data-val="95">Canva</li>
+                                        <li data-val="75">Git / GitHub</li>
+                                        <li data-val="80">VS Code / Jupyter</li>
+                                        <li data-val="85">Streamlit</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: EDUCATION TIMELINE (CHECKPOINTS) -->
+                <section id="education" class="scroll-section hud-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header-bar">
+                        <span class="bar-title">MISSION 04: EDUCATION CHECKPOINTS</span>
+                        <div class="bar-controls"><span class="ctrl-dot"></span><span class="ctrl-dot"></span></div>
+                    </div>
+                    <div class="card-content flex-row">
+                        <div class="timeline-left">
+                            <h3 class="glow-accent"><i class="fa-solid fa-flag-checkered"></i> CAREER RACE TRACK</h3>
+                            
+                            <div class="track-timeline" id="education-timeline-container">
+                                <div class="track-line"></div>
+                                
+                                <!-- CHECKPOINT 4 (MCA) -->
+                                <div class="checkpoint-node active">
+                                    <div class="flag-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                                    <div class="checkpoint-info">
+                                        <span class="checkpoint-meta">2024 - 2026 | CGPA: 8.09</span>
+                                        <h4>Master of Computer Applications (MCA)</h4>
+                                        <span class="checkpoint-location">Bharathiar University, Coimbatore</span>
+                                        <ul class="checkpoint-details">
+                                            <li>Focus: AI, Machine Learning, Advanced Computing, Software Engineering</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- CHECKPOINT 3 (BSc) -->
+                                <div class="checkpoint-node">
+                                    <div class="flag-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                                    <div class="checkpoint-info">
+                                        <span class="checkpoint-meta">2021 - 2024 | CGPA: 6.208</span>
+                                        <h4>BSc Computer Science</h4>
+                                        <span class="checkpoint-location">University of Calicut, Kerala</span>
+                                        <ul class="checkpoint-details">
+                                            <li>Focus: Computational Foundations, Database Systems, Software Architecture</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- CHECKPOINT 2 (HSC) -->
+                                <div class="checkpoint-node">
+                                    <div class="flag-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                                    <div class="checkpoint-info">
+                                        <span class="checkpoint-meta">2019 - 2021 | 86% Marks</span>
+                                        <h4>Higher Secondary Education (Science Stream)</h4>
+                                        <span class="checkpoint-location">KPRP HSS Kongad, Kerala Board</span>
+                                    </div>
+                                </div>
+
+                                <!-- CHECKPOINT 1 (High School) -->
+                                <div class="checkpoint-node">
+                                    <div class="flag-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                                    <div class="checkpoint-info">
+                                        <span class="checkpoint-meta">2018 - 2019 | 72% Marks</span>
+                                        <h4>High School (SSLC)</h4>
+                                        <span class="checkpoint-location">KEM Secondary School, CBSE</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="timeline-right">
+                            <div class="avatar-frame">
+                                <img src="assets/avatar_squatting.png" alt="Gopikrishna Squatting" class="character-pose" id="char-squatting">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: GARAGE (FEATURED PROJECTS SHOWROOM) -->
+                <section id="projects" class="scroll-section hud-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header-bar">
+                        <span class="bar-title">MISSION 05: PROJECTS GARAGE</span>
+                        <div class="bar-controls"><span class="ctrl-dot"></span><span class="ctrl-dot"></span></div>
+                    </div>
+                    <div class="card-content flex-row garage-split-layout">
+                        
+                        <!-- LEFT PANEL: Racing Menu Project Selector Sidebar -->
+                        <div class="garage-sidebar">
+                            <h3 class="glow-accent">
+                                <i class="fa-solid fa-car"></i> SHOWROOM
+                                <span class="m-sport-badge inline-badge">
+                                    <span class="stripe stripe-light"></span>
+                                    <span class="stripe stripe-dark"></span>
+                                    <span class="stripe stripe-red"></span>
+                                    <span class="m-text">M</span>
+                                </span>
+                            </h3>
+                            <div class="garage-selector-vertical" id="projects-selector-list">
+                                <div class="car-selector-btn active" data-car="e60_m5" data-project="code-architect">
+                                    <div class="btn-top-info">
+                                        <span class="car-title-label">E60 M5</span>
+                                        <span class="class-label">CLASS S</span>
+                                    </div>
+                                    <span class="project-tag">Code-Architect AI</span>
+                                    <div class="mini-spec-bars">
+                                        <span class="bar-fill blue" style="width: 95%;"></span>
+                                        <span class="bar-fill red" style="width: 85%;"></span>
+                                    </div>
+                                </div>
+                                <div class="car-selector-btn" data-car="f82_m4" data-project="lexguard">
+                                    <div class="btn-top-info">
+                                        <span class="car-title-label">F82 M4</span>
+                                        <span class="class-label">CLASS A</span>
+                                    </div>
+                                    <span class="project-tag">LexGuard AI</span>
+                                    <div class="mini-spec-bars">
+                                        <span class="bar-fill blue" style="width: 85%;"></span>
+                                        <span class="bar-fill red" style="width: 90%;"></span>
+                                    </div>
+                                </div>
+                                <div class="car-selector-btn" data-car="m3_e92" data-project="realtime-video">
+                                    <div class="btn-top-info">
+                                        <span class="car-title-label">E92 M3</span>
+                                        <span class="class-label">CLASS B</span>
+                                    </div>
+                                    <span class="project-tag">Video Recognition</span>
+                                    <div class="mini-spec-bars">
+                                        <span class="bar-fill blue" style="width: 80%;"></span>
+                                        <span class="bar-fill red" style="width: 75%;"></span>
+                                    </div>
+                                </div>
+                                <div class="car-selector-btn" data-car="850_csi" data-project="cineinsight">
+                                    <div class="btn-top-info">
+                                        <span class="car-title-label">850 CSi</span>
+                                        <span class="class-label">CLASS CLASSIC</span>
+                                    </div>
+                                    <span class="project-tag">CineInsight Analytics</span>
+                                    <div class="mini-spec-bars">
+                                        <span class="bar-fill blue" style="width: 70%;"></span>
+                                        <span class="bar-fill red" style="width: 80%;"></span>
+                                    </div>
+                                </div>
+                                <div class="car-selector-btn" data-car="f10_m5" data-project="youtube-sentiment">
+                                    <div class="btn-top-info">
+                                        <span class="car-title-label">F10 M5</span>
+                                        <span class="class-label">CLASS A</span>
+                                    </div>
+                                    <span class="project-tag">YouTube Mining NLP</span>
+                                    <div class="mini-spec-bars">
+                                        <span class="bar-fill blue" style="width: 75%;"></span>
+                                        <span class="bar-fill red" style="width: 85%;"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT PANEL: Showroom Lift Stage & Specs Display -->
+                        <div class="showroom-main">
+                            
+                            <!-- Large Car Stage with Holographic Lift Floor -->
+                            <div class="car-showroom-canvas-refined">
+                                <div class="showroom-ambient-glow"></div>
+                                <div class="showroom-neon-lights"></div>
+                                <div class="drift-skids"></div>
+                                
+                                <img src="assets/car_e60_m5.png" alt="E60 M5" class="showroom-car" id="showroom-car-img">
+                                
+                                <!-- Holographic Lift Platform under tires -->
+                                <div class="showroom-platform-lift">
+                                    <div class="lift-glow-border"></div>
+                                    <div class="lift-grate"></div>
+                                </div>
+                            </div>
+
+                            <!-- Active Project Spec Sheet HUD -->
+                            <div class="project-stats-hud-refined" id="project-stats-hud">
+                                <div class="project-title-row">
+                                    <h2 id="proj-title">Code-Architect AI</h2>
+                                    <span class="flagship-badge" id="proj-badge">FLAGSHIP AI PROJECT</span>
+                                </div>
+                                
+                                <div class="specs-grid">
+                                    <div class="spec-tile">
+                                        <span class="label">ENGINE STACK</span>
+                                        <span class="value" id="proj-stack">Python, OpenCV, ML, 3D Canvas</span>
+                                    </div>
+                                    <div class="spec-tile">
+                                        <span class="label">DRIVE MECHANICS</span>
+                                        <span class="value" id="proj-mechanics">Repository Analysis & Auditing</span>
+                                    </div>
+                                </div>
+
+                                <div class="proj-features-box">
+                                    <h4>PERFORMANCE SPECIFICATIONS:</h4>
+                                    <ul class="features-list-bullets" id="proj-features">
+                                        <li>Transforms complex code repositories into interactive 3D visualizations</li>
+                                        <li>Generates AI-driven system documentation automatically</li>
+                                        <li>Performs predictive risk audits to trace technical debt</li>
+                                        <li>Accelerates architectural overview and code audits</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SECTION 6: TUNING SHOP (EXPERIENCE & CERTIFICATIONS) -->
+                <section id="tuning" class="scroll-section hud-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header-bar">
+                        <span class="bar-title">MISSION 06: TUNING SHOP</span>
+                        <div class="bar-controls"><span class="ctrl-dot"></span><span class="ctrl-dot"></span></div>
+                    </div>
+                    <div class="card-content flex-row">
+                        <div class="tuning-left">
+                            <h3 class="glow-accent"><i class="fa-solid fa-wrench"></i> INTERNSHIP UPGRADES (ENGINE TUNING)</h3>
+                            
+                            <div class="tuning-grid" id="internships-list">
+                                <div class="tune-card">
+                                    <div class="tune-header">
+                                        <span class="tune-part">PART 01: PYTHON WITH AI STAGE</span>
+                                        <span class="tune-duration">45 DAYS</span>
+                                    </div>
+                                    <h4>MECHPRO Technologies, Coimbatore</h4>
+                                    <p class="tune-focus">Installed core knowledge blocks: Python scripting, AI agent configuration, and custom Machine Learning predictive modules.</p>
+                                </div>
+                                <div class="tune-card">
+                                    <div class="tune-header">
+                                        <span class="tune-part">PART 02: WEB DEVELOPMENT STAGE</span>
+                                        <span class="tune-duration">15 DAYS</span>
+                                    </div>
+                                    <h4>KINFRA Ottapalam, Kerala</h4>
+                                    <p class="tune-focus">Configured front-end web architectures, full stack pipelines, and UI/UX performance optimization.</p>
+                                </div>
+                            </div>
+
+                            <h3 class="glow-accent spacer-top"><i class="fa-solid fa-microchip"></i> BOLT-ON MODS (CERTIFICATIONS)</h3>
+                            <div class="mods-grid" id="certifications-list">
+                                <div class="mod-tile">
+                                    <i class="fa-solid fa-brain glow-icon"></i>
+                                    <div class="mod-info">
+                                        <strong>Machine & Deep Learning</strong>
+                                        <span>MathWorks Services</span>
+                                    </div>
+                                </div>
+                                <div class="mod-tile">
+                                    <i class="fa-solid fa-chart-line glow-icon"></i>
+                                    <div class="mod-info">
+                                        <strong>Data Analytics Add-On</strong>
+                                        <span>STAIR Progressive Minds</span>
+                                    </div>
+                                </div>
+                                <div class="mod-tile">
+                                    <i class="fa-solid fa-shield-halved glow-icon"></i>
+                                    <div class="mod-info">
+                                        <strong>Cyber Security Analyst</strong>
+                                        <span>Red Team Academy</span>
+                                    </div>
+                                </div>
+                                <div class="mod-tile">
+                                    <i class="fa-solid fa-cubes glow-icon"></i>
+                                    <div class="mod-info">
+                                        <strong>Flutter Development</strong>
+                                        <span>ATS Accent Techno Soft</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tuning-right">
+                            <div class="license-box">
+                                <h3 class="glow-accent"><i class="fa-solid fa-certificate"></i> RACING ACHIEVEMENTS</h3>
+                                <div class="badge-item">
+                                    <i class="fa-solid fa-award trophy"></i>
+                                    <div class="badge-desc">
+                                        <strong>Appreciation Certificate</strong>
+                                        <span>Network Bullstudy Pvt. Ltd.</span>
+                                    </div>
+                                </div>
+                                <div class="avatar-frame">
+                                    <img src="assets/avatar_hair_touch.png" alt="Gopikrishna Hair Touch" class="character-pose" id="char-hair">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 7: CONTACT LOBBY -->
+                <section id="contact" class="scroll-section hud-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header-bar">
+                        <span class="bar-title">MISSION 07: MULTIPLAYER CONTACT LOBBY</span>
+                        <div class="bar-controls"><span class="ctrl-dot"></span><span class="ctrl-dot"></span></div>
+                    </div>
+                    <div class="card-content flex-row">
+                        <div class="contact-left">
+                            <h3 class="glow-accent"><i class="fa-solid fa-users"></i> LOBBY DETAILS</h3>
+                            <div class="lobby-message">
+                                <p class="opp-message">&gt; Open to AI Engineer, Data Analyst, Machine Learning Engineer, Software Developer, and Full Stack Developer opportunities.</p>
+                            </div>
+                            
+                            <div class="contact-methods">
+                                <div class="contact-link">
+                                    <i class="fa-solid fa-envelope icon-mail"></i>
+                                    <div>
+                                        <strong>EMAIL</strong>
+                                        <a href="mailto:gk4837908@gmail.com">gk4837908@gmail.com</a>
+                                    </div>
+                                </div>
+                                <div class="contact-link">
+                                    <i class="fa-brands fa-linkedin icon-linkedin"></i>
+                                    <div>
+                                        <strong>LINKEDIN</strong>
+                                        <a href="https://www.linkedin.com/in/gopikrishna-ar/" target="_blank">linkedin.com/in/gopikrishna-ar</a>
+                                    </div>
+                                </div>
+                                <div class="contact-link">
+                                    <i class="fa-brands fa-github icon-github"></i>
+                                    <div>
+                                        <strong>GITHUB</strong>
+                                        <a href="https://github.com/GopikrishnaAR" target="_blank">github.com/GopikrishnaAR</a>
+                                    </div>
+                                </div>
+                                <div class="contact-link">
+                                    <i class="fa-solid fa-location-dot icon-loc"></i>
+                                    <div>
+                                        <strong>LOCATION</strong>
+                                        <span>Palakkad, Kerala, India</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="avatar-frame small contact-car-frame">
+                                <img src="assets/car_m4_gt3.png" alt="BMW M4 GT3" class="character-pose contact-car-pose" id="char-sitting">
+                            </div>
+                        </div>
+
+                        <div class="contact-right">
+                            <h3 class="glow-accent"><i class="fa-solid fa-message"></i> CONSOLE TRANSMISSION</h3>
+                            <form class="game-form" id="contact-form">
+                                <div class="form-row">
+                                    <label for="frm-name">SENDER NAME:</label>
+                                    <input type="text" id="frm-name" placeholder="ENTER PLAYER NAME..." required>
+                                </div>
+                                <div class="form-row">
+                                    <label for="frm-email">SENDER COMMS EMAIL:</label>
+                                    <input type="email" id="frm-email" placeholder="ENTER COMMS ADDRESS..." required>
+                                </div>
+                                <div class="form-row">
+                                    <label for="frm-msg">ENCRYPTED SIGNAL MESSAGE:</label>
+                                    <textarea id="frm-msg" rows="5" placeholder="WRITE YOUR SIGNAL HERE..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary form-submit-btn">
+                                    <span class="btn-color-block red"></span>SEND COMMS SIGNAL <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- CHATBOT INTERCOM (NAVIGATOR crew radio) -->
+            <aside class="hud-chatbot">
+                <div class="chatbot-header">
+                    <span class="chat-status">
+                        <span class="pulse-light"></span> ASK GOPI AI Navigator
+                        <span class="m-sport-badge inline-badge">
+                            <span class="stripe stripe-light"></span>
+                            <span class="stripe stripe-dark"></span>
+                            <span class="stripe stripe-red"></span>
+                        </span>
+                    </span>
+                    <span class="freq">FREQ: 107.7 MHz</span>
+                </div>
+                <div class="chatbot-body" id="chatbot-body">
+                    <div class="chat-bubble bot">
+                        <span>&gt; Welcome to the paddock. I'm the GOPIKRISHNA A R AI navigator. Ask me about skills, garage projects, education, or internships.</span>
+                    </div>
+                </div>
+                
+                <!-- Quick tags for navigator inputs -->
+                <div class="chatbot-quicktags">
+                    <button class="quicktag-btn" data-query="skills">Skills Telemetry</button>
+                    <button class="quicktag-btn" data-query="projects">Show Garage Projects</button>
+                    <button class="quicktag-btn" data-query="education">Checkpoints Info</button>
+                    <button class="quicktag-btn" data-query="internships">Tuning Shop Upgrades</button>
+                </div>
+
+                <div class="chatbot-input-area">
+                    <input type="text" id="chatbot-input" placeholder="Enter voice message..." autocomplete="off">
+                    <button id="chatbot-send-btn"><i class="fa-solid fa-satellite-dish"></i></button>
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- FOOTER HUD: Steering Wheel Controller & Sub-HUD -->
+        <footer class="hud-footer">
+            <div class="footer-left">
+                <div class="system-status-indicators">
+                    <span class="sys-led green"></span> SYS OK
+                    <span class="sys-led green"></span> ENGINE STABLE
+                    <span class="sys-led blue"></span> M-TRACTION ON
+                </div>
+            </div>
+            
+            <div class="footer-center">
+                <span class="console-marquee">WARNING: DO NOT EXCEED THE REDLINE OF 8500 RPM IN THE PERFORMANCE GRAPH</span>
+            </div>
+
+            <div class="footer-right">
+                <!-- Steering Wheel HUD widget -->
+                <div class="wheel-control-widget" id="steering-wheel-nav-widget">
+                    <span class="wheel-hint">DRAG TO NAVIGATE</span>
+                    <div class="wheel-rotator" id="wheel-rotator">
+                        <img src="assets/steering_wheel.png" alt="Steering Wheel Nav Control" id="steering-wheel-asset">
+                        
+                        <!-- CSS M-Sport Logo Center Badge overlay -->
+                        <div class="wheel-center-logo">
+                            <span class="stripe stripe-light"></span>
+                            <span class="stripe stripe-dark"></span>
+                            <span class="stripe stripe-red"></span>
+                            <span class="m-text">M</span>
+                        </div>
+
+                        <!-- Navigation spokes (Re-aligned to 7 gear sectors) -->
+                        <div class="wheel-button val-1" data-section="home" title="Gear 1: Dashboard"></div>
+                        <div class="wheel-button val-2" data-section="about" title="Gear 2: Bio"></div>
+                        <div class="wheel-button val-3" data-section="skills" title="Gear 3: Telemetry Dials"></div>
+                        <div class="wheel-button val-4" data-section="education" title="Gear 4: Checkpoints"></div>
+                        <div class="wheel-button val-5" data-section="projects" title="Gear 5: Garage"></div>
+                        <div class="wheel-button val-6" data-section="tuning" title="Gear 6: Tuning Shop"></div>
+                        <div class="wheel-button val-r" data-section="contact" title="Gear R: Match Lobby"></div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Image Lightbox Modal (For zoom overlays if needed) -->
+    <div id="gallery-lightbox" class="lightbox-modal">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Zoomed view">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- Custom JS logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
