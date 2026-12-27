@@ -871,7 +871,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         education: 'Gopi\'s checkpoints list:\n- **MCA** at Bharathiar University (2024-2026) with 8.09 CGPA.\n- **BSc Computer Science** at Calicut University (2021-2024) with 6.208 CGPA.\n- **Higher Secondary** at KPRP HSS Kongad (86%).',
         internships: 'Tuning upgrades installed during:\n- **Python with AI Internship** (45 Days) at MECHPRO Technologies Coimbatore.\n- **Web Development Internship** (15 Days) at KINFRA Ottapalam.',
         certifications: 'Tuned up mod parts include:\n- Cyber Security Analyst (Red Team)\n- Machine Learning & Deep Learning (MathWorks)\n- Data Analytics (STAIR Progressive Minds)\n- Flutter Development (ATS).',
-        contact: 'Connect with Gopi:\n- Email: gk4837908@gmail.com\n- Phone: +91 9048084923\n- LinkedIn: linkedin.com/in/gopikrishna-ar\n- GitHub: github.com/GopikrishnaAR\n- Located in Palakkad, Kerala, India.',
+        contact: 'Connect with Gopi:\n- Email: gopikrishnaar2003@gmail.com\n- Phone: +91 9048084923\n- LinkedIn: linkedin.com/in/gopikrishna-ar\n- GitHub: github.com/GopikrishnaAR\n- Located in Palakkad, Kerala, India.',
         sketch: 'GOPIKRISHNA A R is an accomplished visual artist specialized in drawing human portrait sketches and graphic design layouts. While the gallery is currently disabled on this demo, you can check his other sections!'
     };
 
@@ -1064,7 +1064,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const body = encodeURIComponent(`Sender Name: ${name}\nSender Email: ${email}\n\nMessage:\n${message}`);
             
             // Trigger mailto client
-            window.location.href = `mailto:gk4837908@gmail.com?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:gopikrishnaar2003@gmail.com?subject=${subject}&body=${body}`;
             
             contactForm.reset();
             submitBtn.disabled = false;
